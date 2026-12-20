@@ -1602,6 +1602,7 @@ input:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3
     <button class="tab-btn active" onclick="switchTab('search', this)">🔍 ຄົ້ນຫາ User</button>
     <button class="tab-btn" onclick="switchTab('requests', this)">📋 ຄຳຂໍ Premium <span id="pending-count" class="pending-badge" style="display:none"></span></button>
     <button class="tab-btn" onclick="switchTab('premium-users', this)">👑 Premium Users <span id="premium-count" class="pending-badge" style="background:var(--green);display:none"></span></button>
+    <button class="tab-btn" onclick="switchTab('revenue', this)">💰 ລາຍຮັບ</button>
   </div>
 
   <!-- TAB: SEARCH -->
@@ -3364,7 +3365,7 @@ async function loadRevenue() {
           <div style="font-size:.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
             ${r.displayName || r.email || r.uid}
           </div>
-          <div style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">${date} · ${plan}</div>
+          <div style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">${date} · ${plan}${r.receiptNo ? ' · 🧾 ' + r.receiptNo : ''}</div>
         </div>
         <div style="font-family:var(--mono);font-size:.88rem;font-weight:700;color:var(--green);white-space:nowrap">
           +${price.toLocaleString()} ກີບ
