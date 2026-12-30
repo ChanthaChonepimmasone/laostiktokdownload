@@ -16,6 +16,7 @@ form{display:flex;flex-wrap:wrap;gap:.5rem;background:var(--card);padding:.75rem
 input,button{font:inherit;padding:.8rem 1rem;border-radius:.6rem}
 input{flex:1 1 15rem;border:1px solid var(--accent);background:transparent;color:inherit}
 button{border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.alt{background:transparent;color:inherit;border:1px solid var(--accent)}
 .err{color:var(--err)}
 ol{margin-top:2.5rem;padding-left:1.25rem}
 small{display:block;margin-top:2rem}
@@ -26,6 +27,7 @@ small{display:block;margin-top:2rem}
   <h1>ດາວໂຫຼດວິດີໂອ TikTok ແບບບໍ່ມີລາຍນ້ຳ</h1>
   <form method="post" action="/download">
     <input type="url" name="url" required placeholder="ວາງລິ້ງວິດີໂອທີ່ນີ້" aria-label="ລິ້ງວິດີໂອ TikTok">
+    <button type="button" id="paste" class="alt">ວາງລິ້ງ</button>
     <button>ດາວໂຫຼດ</button>
   </form>
   <p role="status" class="{{ 'err' if error }}">{{ error or '' }}</p>
@@ -36,5 +38,21 @@ small{display:block;margin-top:2rem}
   </ol>
   <small>ດາວໂຫຼດສະເພາະວິດີໂອຂອງທ່ານເອງ ຫຼື ທີ່ເຈົ້າຂອງອະນຸຍາດ. ເວັບນີ້ບໍ່ກ່ຽວຂ້ອງກັບ TikTok.</small>
 </main>
+<script>
+document.getElementById('paste').addEventListener('click', async () => {
+  const input = document.querySelector('input[name="url"]');
+  const status = document.querySelector('[role="status"]');
+  try {
+    const text = await navigator.clipboard.readText();
+    const link = text.match(/https:\/\/[^\s]+/);
+    if (!link) { status.textContent = 'ບໍ່ພົບລິ້ງ. ກົດ Copy link ໃນ TikTok ກ່ອນ.'; return; }
+    input.value = link[0];
+    status.textContent = '';
+  } catch (e) {
+    input.focus();
+    status.textContent = 'Browser ບໍ່ອະນຸຍາດ. ກົດຄ້າງໃນຊ່ອງ ຫຼື ກົດ Ctrl+V ເພື່ອວາງ.';
+  }
+});
+</script>
 </body>
 </html>
